@@ -1,0 +1,106 @@
+<main class="app-shell">
+  <section class="page-shell stack">
+    <header class="page-header">
+      <span class="eyebrow">Employee studio</span>
+      <div class="page-header-top">
+        <div>
+          <h1 class="page-title">Update employee records with a cleaner editing flow.</h1>
+        </div>
+        <div class="toolbar">
+          <a routerLink="/" class="link-btn btn-muted">Back to Dashboard</a>
+          <a routerLink="/delete-employee" class="link-btn btn-danger">Go to Delete</a>
+        </div>
+      </div>
+      <p class="page-copy">
+        Use the employee GUID and refresh the stored details from one polished editor.
+      </p>
+    </header>
+
+    <section class="surface">
+      <div class="surface-content panel-grid">
+        <div>
+          <h2 class="section-title">Update details</h2>
+          <p class="section-copy">
+            Replace the employee name, email, and salary values, then save the latest version to the API.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Action type</span>
+              <strong>Update</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">ID format</span>
+              <strong>GUID</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Edit fields</span>
+              <strong>6</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="update-id">Employee ID</label>
+            <input id="update-id" type="text" placeholder="Enter employee GUID" [formControl]="id">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="update-name">Employee Name</label>
+              <input id="update-name" type="text" placeholder="Enter updated name" [formControl]="name">
+            </div>
+
+            <div class="field">
+              <label for="update-email">Employee Email</label>
+              <input id="update-email" type="text" placeholder="Enter updated email" [formControl]="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="update-salary">Employee Salary</label>
+            <input id="update-salary" type="number" placeholder="Enter updated salary" [formControl]="salary">
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-header">
+              <div>
+                <h3 class="detail-block-title">Employee details</h3>
+                <p class="detail-block-copy">Update the related CNIC, phone, and city values together with the employee record.</p>
+              </div>
+              <span class="detail-badge">Linked data</span>
+            </div>
+
+            <div class="field">
+              <label for="update-detail-id">Details ID</label>
+              <input id="update-detail-id" type="text" placeholder="Enter details ID if available" [formControl]="detailId">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="update-cnic">CNIC</label>
+                <input id="update-cnic" type="text" placeholder="Enter updated CNIC" [formControl]="cnic">
+              </div>
+
+              <div class="field">
+                <label for="update-phone">Phone</label>
+                <input id="update-phone" type="tel" placeholder="Enter updated phone" [formControl]="phone">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="update-city">City</label>
+              <input id="update-city" type="text" placeholder="Enter updated city" [formControl]="city">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-warm" (click)="UpdateEmployee()">Save Changes</button>
+            <a routerLink="/" class="link-btn btn-muted">Cancel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>

@@ -1,0 +1,114 @@
+<main class="app-shell">
+  <section class="page-shell stack">
+    <header class="page-header">
+      <span class="eyebrow">Employee studio</span>
+      <div class="page-header-top">
+        <div>
+          <h1 class="page-title">Browse the full employee directory in one place.</h1>
+        </div>
+        <div class="toolbar">
+          <a routerLink="/" class="link-btn btn-muted">Back to Dashboard</a>
+          <button type="button" class="btn btn-primary" (click)="loadEmployees()">Refresh Employees</button>
+        </div>
+      </div>
+      <p class="page-copy">
+        A dedicated list view for reviewing employee records without leaving the app shell.
+      </p>
+    </header>
+
+    <section class="surface">
+      <div class="surface-content stack">
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-label">Employees loaded</span>
+            <strong>{{ employees.length }}</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Primary view</span>
+            <strong>Directory</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Status</span>
+            <strong>{{ employees.length > 0 ? 'Ready' : 'Waiting' }}</strong>
+          </div>
+        </div>
+
+        <div class="table-scroll" *ngIf="employees.length > 0; else noEmployees">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Employee Email</th>
+                <th>Employee Salary</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let employee of employees">
+                <td>{{ employee.name || 'N/A' }}</td>
+                <td>{{ employee.email || 'N/A' }}</td>
+                <td><span class="salary-pill">{{ employee.salary }}</span></td>
+                <td><button type="button" class="table-link" (click)="viewEmployee(employee)">VIEW</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ng-template #noEmployees>
+          <div class="empty-state">
+            No employees loaded yet. Use <strong>Refresh Employees</strong> to populate this view.
+          </div>
+        </ng-template>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-section-heading">
+          <div>
+            <h2 class="section-title">Selected Employee Details</h2>
+            <p class="section-copy">Review the nested employee details for the employee you choose from the directory above.</p>
+          </div>
+          <span class="detail-status" *ngIf="selectedEmployee">
+            {{ selectedEmployee.name || 'Selected employee' }}
+          </span>
+        </div>
+
+        <div class="empty-state" *ngIf="isLoadingDetails">
+          Loading latest employee details...
+        </div>
+
+        <div class="table-scroll" *ngIf="selectedEmployee; else noSelectedEmployee">
+          <table class="data-table details-table">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Salary</th>
+                <th>CNIC</th>
+                <th>Phone</th>
+                <th>City</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ selectedEmployee.id || 'N/A' }}</td>
+                <td>{{ selectedEmployee.name || 'N/A' }}</td>
+                <td>{{ selectedEmployee.email || 'N/A' }}</td>
+                <td><span class="salary-pill">{{ selectedEmployee.salary }}</span></td>
+                <td>{{ selectedEmployee.employeeDetails?.cnic || 'N/A' }}</td>
+                <td>{{ selectedEmployee.employeeDetails?.phone || 'N/A' }}</td>
+                <td>{{ selectedEmployee.employeeDetails?.city || 'N/A' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ng-template #noSelectedEmployee>
+          <div class="empty-state" *ngIf="!isLoadingDetails">
+            Select <strong>VIEW</strong> to fetch and display the chosen employee details.
+          </div>
+        </ng-template>
+      </div>
+    </section>
+  </section>
+</main>

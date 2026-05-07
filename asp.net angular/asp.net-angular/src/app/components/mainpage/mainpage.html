@@ -1,0 +1,182 @@
+<main class="app-shell">
+  <section class="page-shell stack">
+    <header class="page-header">
+      <span class="eyebrow">Employee studio</span>
+      <div class="page-header-top">
+        <div>
+          <h1 class="page-title">Build, review, and manage your employee roster.</h1>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-muted" (click)="GoDeleteEmployee()">Delete Employee</button>
+          <button type="button" class="btn btn-warm" (click)="GoUpdateEmployee()">Update Employee</button>
+          <button type="button" class="btn btn-primary" (click)="GetEmployees()">Show All Employee</button>
+        </div>
+      </div>
+      <p class="page-copy">
+        Add new employees from one clean workspace, then pull the full list into a structured table below.
+      </p>
+    </header>
+
+    <section class="surface">
+      <div class="surface-content panel-grid">
+        <div>
+          <h2 class="section-title">New employee</h2>
+          <p class="section-copy">
+            Enter the core details and keep the roster current with a fast, focused create flow.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Loaded employees</span>
+              <strong>{{ employee.length }}</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Ready action</span>
+              <strong>Add</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Details fields</span>
+              <strong>3</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <div class="field">
+              <label for="employee-name">Employee Name</label>
+              <input id="employee-name" type="text" placeholder="Enter full name" [formControl]="name">
+            </div>
+
+            <div class="field">
+              <label for="employee-email">Employee Email</label>
+              <input id="employee-email" type="text" placeholder="Enter email address" [formControl]="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="employee-salary">Employee Salary</label>
+            <input id="employee-salary" type="number" placeholder="Enter monthly salary" [formControl]="salary">
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-header">
+              <div>
+                <h3 class="detail-block-title">Employee details</h3>
+                <p class="detail-block-copy">Capture the supporting profile information while creating the employee record.</p>
+              </div>
+              <span class="detail-badge">Required</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="employee-cnic">CNIC</label>
+                <input id="employee-cnic" type="text" placeholder="Enter CNIC number" [formControl]="cnic">
+              </div>
+
+              <div class="field">
+                <label for="employee-phone">Phone</label>
+                <input id="employee-phone" type="tel" placeholder="Enter phone number" [formControl]="phone">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="employee-city">City</label>
+              <input id="employee-city" type="text" placeholder="Enter city" [formControl]="city">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" (click)="AddEmployee()">Add Employee</button>
+            <button type="button" class="btn btn-muted" (click)="GetEmployees()">Refresh Table</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface table-shell">
+      <div class="surface-content">
+        <h2 class="section-title">Employee Directory</h2>
+        <p class="section-copy">Your latest fetched employee records appear here in a clean grid table.</p>
+
+        <div class="table-scroll" *ngIf="employee.length > 0; else emptyEmployees">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Employee Email</th>
+                <th>Employee Salary</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let emp of employee">
+                <td>{{ emp.name || 'N/A' }}</td>
+                <td>{{ emp.email || 'N/A' }}</td>
+                <td><span class="salary-pill">{{ emp.salary }}</span></td>
+                <td><button type="button" class="table-link" (click)="ViewEmployee(emp)">VIEW</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ng-template #emptyEmployees>
+          <div class="empty-state">
+            Click <strong>Show All Employee</strong> to load the employee table here.
+          </div>
+        </ng-template>
+      </div>
+    </section>
+
+    <section class="surface table-shell">
+      <div class="surface-content">
+        <div class="detail-section-heading">
+          <div>
+            <h2 class="section-title">Selected Employee Details</h2>
+            <p class="section-copy">Click any row’s view action to fetch and inspect the full employee profile.</p>
+          </div>
+          <span class="detail-status" *ngIf="selectedEmployee">
+            {{ selectedEmployee.name || 'Selected employee' }}
+          </span>
+        </div>
+
+        <div class="empty-state" *ngIf="isLoadingDetails">
+          Loading latest employee details...
+        </div>
+
+        <div class="table-scroll" *ngIf="selectedEmployee; else noSelectedEmployee">
+          <table class="data-table details-table">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Salary</th>
+                <th>CNIC</th>
+                <th>Phone</th>
+                <th>City</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ selectedEmployee.id || 'N/A' }}</td>
+                <td>{{ selectedEmployee.name || 'N/A' }}</td>
+                <td>{{ selectedEmployee.email || 'N/A' }}</td>
+                <td><span class="salary-pill">{{ selectedEmployee.salary }}</span></td>
+                <td>{{ selectedEmployee.employeeDetails?.cnic || 'N/A' }}</td>
+                <td>{{ selectedEmployee.employeeDetails?.phone || 'N/A' }}</td>
+                <td>{{ selectedEmployee.employeeDetails?.city || 'N/A' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ng-template #noSelectedEmployee>
+          <div class="empty-state" *ngIf="!isLoadingDetails">
+            Choose <strong>VIEW</strong> from the employee list to load the selected employee details table here.
+          </div>
+        </ng-template>
+      </div>
+    </section>
+  </section>
+</main>

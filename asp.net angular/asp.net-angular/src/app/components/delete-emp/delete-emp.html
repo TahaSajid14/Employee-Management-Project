@@ -1,0 +1,57 @@
+<main class="app-shell">
+  <section class="page-shell stack">
+    <header class="page-header">
+      <span class="eyebrow">Employee studio</span>
+      <div class="page-header-top">
+        <div>
+          <h1 class="page-title">Remove an employee with a focused confirmation step.</h1>
+        </div>
+        <div class="toolbar">
+          <a routerLink="/" class="link-btn btn-muted">Back to Dashboard</a>
+          <a routerLink="/update-employee" class="link-btn btn-warm">Go to Update</a>
+        </div>
+      </div>
+      <p class="page-copy">
+        Paste the employee GUID below and delete the record when you are ready.
+      </p>
+    </header>
+
+    <section class="surface">
+      <div class="surface-content panel-grid">
+        <div>
+          <h2 class="section-title">Delete employee</h2>
+          <p class="section-copy">
+            This action removes the employee entry using the unique employee identifier from your API.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Action type</span>
+              <strong>Delete</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">ID format</span>
+              <strong>GUID</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Result</span>
+              <strong>Permanent</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="delete-id">Employee ID</label>
+            <input id="delete-id" type="text" placeholder="Enter employee GUID" [formControl]="id">
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-danger" (click)="DeleteEmployee()">Delete Employee</button>
+            <a routerLink="/" class="link-btn btn-muted">Cancel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
