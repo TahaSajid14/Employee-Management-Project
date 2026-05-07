@@ -1,0 +1,17 @@
+# Frontend
+**/node_modules/
+**/.angular/
+**/dist/
+**/.git.backup/
+
+# .NET / Visual Studio
+**/bin/
+**/obj/
+**/.vs/
+**/.dotnet/
+**/temp-build/
+*.user
+
+# OS / editor
+.DS_Store
+Thumbs.db
